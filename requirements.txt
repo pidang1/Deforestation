@@ -1,0 +1,12 @@
+numpy
+pandas
+matplotlib
+scipy
+statsmodels
+scikit-learn
+torch
+torchvision
+ipykernel
+
+# Optional: only needed to rebuild time_series/deter_monthly.csv from the raw DETER shapefile
+# geopandas

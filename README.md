@@ -16,24 +16,25 @@
 ## Structure
 
 ```
-cnn/       CNN and MLP notebook
-[ts]/      AR model notebook   <- update folder name
-figures/   Report and poster plots
-data/      Datasets (not tracked)
+cnn/            CNN and MLP notebook, saved training histories
+time_series/    AR model notebook and the monthly DETER series (deter_monthly.csv)
+figures/        Report and poster plots
+data/           Raw datasets (not tracked, see below)
 ```
 
 ## Data
 
-- **EuroSAT RGB:** https://github.com/phelber/eurosat → extract to `data/EuroSAT_RGB/`
-- **DETER:** http://terrabrasilis.dpi.inpe.br
+- **EuroSAT RGB** (needed for the CNN, about 90 MB): download `EuroSAT_RGB.zip` from https://github.com/phelber/eurosat and unzip it into `data/EuroSAT_RGB/`, so the class folders are in `data/EuroSAT_RGB/EuroSAT_RGB/AnnualCrop/`, and so on.
+- **DETER** (time series): the cleaned monthly series is already in `time_series/deter_monthly.csv`, so no download is needed. To rebuild it from scratch, download the DETER Amazon alerts shapefile from http://terrabrasilis.dpi.inpe.br (Downloads → DETER Amazônia), unzip it into `data/deter_amz/`, install `geopandas`, and set `REBUILD_FROM_RAW = True` in the notebook.
 
 ## How to run
 
 ```
 python -m venv .venv
-.venv\Scripts\activate          # Windows
-pip install torch torchvision    # use the CUDA command from pytorch.org for GPU support
-pip install numpy matplotlib scikit-learn statsmodels ipykernel
+source .venv/bin/activate        # macOS/Linux
+.venv\Scripts\activate           # Windows
+pip install -r requirements.txt  # for GPU support, install torch with the CUDA command from pytorch.org first
 ```
 
-Open `cnn/cnn_model.ipynb` and click **Run All**. Saved training histories are loaded by default; set `RETRAIN = True` to train the models from scratch. Model weights (`.pt`) are not tracked by git, so a fresh clone retrains automatically.
+- **Time series:** open `time_series/deter_ar_timeseries.ipynb` and click **Run All**. It takes a few seconds and writes its figures to `figures/`.
+- **CNN:** open `cnn/cnn_model.ipynb` and click **Run All**. If the saved weights (`cnn/best_cnn_40ep.pt`, `cnn/best_mlp_40ep.pt`) are present, the notebook loads them and skips training. Otherwise it trains both models from scratch (40 epochs each). Set `RETRAIN = True` to force retraining.
